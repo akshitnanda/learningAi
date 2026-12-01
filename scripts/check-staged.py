@@ -13,7 +13,7 @@ RULES={
 }
 EMAIL=re.compile(r'[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}',re.I)
 ALLOWED_EMAIL_DOMAINS={'example.com','example.org','example.net'}
-DENIED_PARTS={'.git','.env','.aws','.ssh','.codex','.agents','node_modules','__pycache__','.venv','venv','runs','reports','backups','private','scan-results'}
+DENIED_PARTS={'.git','.env','.aws','.ssh','.codex','.agents','.vercel','node_modules','__pycache__','.venv','venv','runs','reports','backups','private','scan-results'}
 TEXT_SUFFIXES={'.html','.css','.js','.cjs','.json','.txt','.svg','.cmd','.py','.md'}
 
 def git(*args):return subprocess.check_output(['git','-C',str(ROOT),*args])

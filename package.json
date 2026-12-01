@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "start": "node server.cjs",
+    "build": "node scripts/build-static.cjs",
     "test": "node --test tests/core.test.cjs tests/lab.test.cjs tests/assessment.test.cjs tests/server.test.cjs",
     "build:lab": "node scripts/build-lab.cjs",
     "build:assessment": "python scripts/build-assessment.py"
