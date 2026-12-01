@@ -1,0 +1,47 @@
+# Private learner state, exports and executable run artifacts
+caseops/runs/
+caseops/reports/
+caseops/local/
+backups/
+private/
+*.backup.json
+fieldwork-backup*.json
+fieldwork-workspace*.json
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+.aws/
+.ssh/
+.codex/
+.agents/
+
+# Caches, build outputs and editor state
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+*.log
+node_modules/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage/
+dist/
+*.zip
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep scan artifacts private; findings may include local identifiers
+scan-results/
+gitleaks*.json

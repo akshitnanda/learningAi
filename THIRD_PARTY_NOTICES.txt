@@ -1,0 +1,29 @@
+FIELDWORK - SOURCE AND REUSE NOTES
+
+This app includes original code, original simple SVG artwork, and an authored
+preparation curriculum. It has no third-party runtime JavaScript dependencies
+and loads no external fonts, trackers or model services.
+
+The curriculum synthesizes recovered summaries and new technical exercises.
+Original FDE/HLD PDFs were unavailable; Python and company guide source text
+was also unavailable. Full limitations are in Source notes and PDF page 34.
+Primary resources are linked and identified in the app. Linked documentation
+is not included as a downloaded corpus or relicensed by this package.
+
+OpenAI, Anthropic, Microsoft, Google, Python, PostgreSQL, Stripe, FastAPI,
+Pydantic, pytest, OpenTelemetry and other referenced names belong to their
+respective owners. This independent learning product is not affiliated with,
+endorsed by, or an official interview guide from those organizations.
+
+Companion PDFs contain embedded subsets of Calibri / Consolas font programs
+from the authoring environment. Those font programs retain their own rights;
+the application license does not relicense them. The browser app itself uses
+the user's installed system fonts and contains no font files.
+
+UI implementation used interaction guidance adapted from Better Design's
+pattern catalog (https://better-design.com/design-systems/carbon) through the
+Product UI Patterns skill. No catalog text, taxonomy files, screenshots,
+component source, or third-party visual assets are redistributed here.
+
+Redistributors should preserve this notice and the source-access disclosures.
+Do not include personal progress exports in a public distribution.

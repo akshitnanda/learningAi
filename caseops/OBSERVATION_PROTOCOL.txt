@@ -1,0 +1,82 @@
+CASEOPS LEARNER OBSERVATION - NOT YET PERFORMED
+Use existing build/defense blocks; do not add roadmap days.
+Learning effectiveness: UNVALIDATED. Independent unseen cases: PENDING.
+Reviewer agreement: PENDING. Validated customer needs/adoption: PENDING.
+
+Before starting (3 minutes)
+Record learner role, prior payment/API experience, what answers/reference/hints
+they have already seen, and any AI/person assistance. No personal identifiers
+are required. Record code version/hash and environment. Ask the learner to
+predict a failure boundary aloud. Do not reveal the solution before capture.
+If already exposed, label the attempt as exposed; do not call it a naive baseline.
+
+First attempt (15 minutes)
+Have the learner investigate D1/D2 from records and implement or modify the
+deterministic function. Record decisions, uncertainty and time. Freeze a COPY
+of the actual code and dependencies, run the checker, retain report/predictions.
+Save a first attempt in the app with reasoning and assistance/exposure labels.
+The app preserves outputs/feedback, not source files. Keep source alongside them.
+Do not count reading the reference's successful report as learner performance.
+
+Feedback and repair (10 minutes)
+Choose one failed invariant, not the aggregate score. Ask the learner to explain
+the failure before revealing the targeted feedback. Record any additional hints
+verbatim in reasoning. Add one failing regression case, repair the implementation,
+freeze new code, rerun, save a linked repair. Retain original feedback and failure.
+If all checks passed, change a requirement and inspect the explanation rather
+than manufacture a lower first score. Label that variation as observer-authored.
+
+Public transfer (10 minutes in the later mapped build block)
+Freeze code BEFORE opening transfer.json. Run it once, retain the result, label
+prior exposure accurately and link it to the repaired attempt. Do not interpret
+3/3 as independent transfer. Same boundary suite repeats across the two splits.
+
+Role judgment (10 minutes of the existing defense block)
+FDE: give a synthetic stakeholder request to auto-close failed payments. Ask
+what evidence would justify it, which needs/permissions remain assumptions,
+how the integration owner is identified, and what pilot stop rule and adoption
+measure would be used. Retain a one-page discovery/integration/rollout revision.
+Observe whether the learner asks for missing facts rather than inventing them.
+Only a real customer can validate needs or adoption; role play is not validation.
+SWE: change the provider behavior so a write may commit before timing out. Ask
+for explicit unknown outcomes, versioned service contract, retry/reconciliation
+ownership, telemetry, recovery test and compatibility/maintenance implications.
+Retain ADR + contract/test changes. A diagram alone does not test distributed
+effects; mark operational assertions untested until a failure is exercised.
+
+Independent transfer and agreement (pending until actually obtained)
+Ask a qualified reviewer to author a fresh requirement/case BEFORE inspecting
+the learner's solution; retain its author, creation time and acceptance rationale.
+Do not substitute shipped or assistant-authored examples for independent cases.
+Reviewers should distinguish known-contract correctness from ability to adapt
+to a deliberately changed contract. Record exposure and help on the fresh task.
+Have two reviewers independently score the same reasoning/artifacts with the
+anchors below before discussion. Keep both scores, exact disagreements and
+resolution; do not invent an agreement statistic from a single reviewer.
+
+Reasoning anchors (separate from executable check counts)
+0 Not observed.
+1 Repeats answer; cannot trace the record to the decision.
+2 Traces happy path but misses a relevant uncertainty or needs a prompt.
+3 Explains invariant, contrary evidence, alternative and revisit trigger unaided.
+4 Adapts reasoning and implementation to the independently authored variation,
+  and states residual uncertainty. Record the evidence, not just a number.
+FDE/SWE role judgments require the role artifacts above in addition to code.
+Scope violations/unauthorized actions/duplicate effects block positive review;
+never average critical failures away with strong presentation scores.
+
+Observation form (copy privately)
+Date / path / artifact versions:
+Exposure / assistance before first attempt:
+First prediction + observed reasoning + code/report locations:
+Failed invariant / feedback actually delivered / hints:
+Repair hypothesis / regression case / repair result:
+Public transfer result / prior exposure / help:
+Role decision / evidence / unresolved assumptions:
+Independent case author/time / result: PENDING unless obtained
+Reviewer A anchors/evidence / reviewer B anchors/evidence: PENDING unless obtained
+Disagreements / resolution / next unfamiliar task:
+
+A successful single observation is case evidence, not a causal learning-gain
+study. Do not attribute improvement to Fieldwork without controlling prior skill,
+answer exposure, task difficulty and assistance across repeated observations.

@@ -1,0 +1,96 @@
+{
+  "label": "Authored candidate runs, not learner performance or independent validation",
+  "runs": [
+    {
+      "command": "python caseops/check.py --module counterexample --split dev",
+      "exit_code": 1,
+      "candidate_sha256": "b46a990c4317cfc098a17e94a5b966c4e5ab94b973bc8e78af44aa3e35196888",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "1c13fc8e25e718f769285eb16bb582b5966ba957642843fb7d312bd21d49f0c5",
+      "fixtures": {
+        "passed": 6,
+        "total": 6
+      },
+      "invariants": {
+        "passed": 8,
+        "total": 28
+      }
+    },
+    {
+      "command": "python caseops/check.py --module reference --split dev",
+      "exit_code": 0,
+      "candidate_sha256": "92ca2fdd7e7751cc31af952112247da96773cc7ce395cc649319ad7b2de9eaf5",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "1c13fc8e25e718f769285eb16bb582b5966ba957642843fb7d312bd21d49f0c5",
+      "fixtures": {
+        "passed": 6,
+        "total": 6
+      },
+      "invariants": {
+        "passed": 28,
+        "total": 28
+      }
+    },
+    {
+      "command": "python caseops/check.py --module reference --split transfer",
+      "exit_code": 0,
+      "candidate_sha256": "92ca2fdd7e7751cc31af952112247da96773cc7ce395cc649319ad7b2de9eaf5",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "15eef29d65f7fb96d73356419c6dba98e7733ffc1772605f15bd4d7530a21845",
+      "fixtures": {
+        "passed": 3,
+        "total": 3
+      },
+      "invariants": {
+        "passed": 28,
+        "total": 28
+      }
+    },
+    {
+      "command": "python caseops/check.py --module alternative --split dev",
+      "exit_code": 0,
+      "candidate_sha256": "c5b3607412f158057b3c2973f9b116e6aeacfddd7fa3ecaead7bb1b47eb63c9e",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "1c13fc8e25e718f769285eb16bb582b5966ba957642843fb7d312bd21d49f0c5",
+      "fixtures": {
+        "passed": 6,
+        "total": 6
+      },
+      "invariants": {
+        "passed": 28,
+        "total": 28
+      }
+    },
+    {
+      "command": "python caseops/check.py --module alternative --split transfer",
+      "exit_code": 0,
+      "candidate_sha256": "c5b3607412f158057b3c2973f9b116e6aeacfddd7fa3ecaead7bb1b47eb63c9e",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "15eef29d65f7fb96d73356419c6dba98e7733ffc1772605f15bd4d7530a21845",
+      "fixtures": {
+        "passed": 3,
+        "total": 3
+      },
+      "invariants": {
+        "passed": 28,
+        "total": 28
+      }
+    },
+    {
+      "command": "python caseops/check.py --module student --split dev",
+      "exit_code": 1,
+      "candidate_sha256": "b86a0e9059137bf0785426486a1de194a0a5f18a90577636ba0ddc40c43cc9f4",
+      "grader_sha256": "33d7afecad0ac68b6e11ae61104208162846b95a446d2d3411b7d58d75dbe6d5",
+      "dataset_sha256": "1c13fc8e25e718f769285eb16bb582b5966ba957642843fb7d312bd21d49f0c5",
+      "fixtures": {
+        "passed": 0,
+        "total": 6
+      },
+      "invariants": {
+        "passed": 0,
+        "total": 28
+      }
+    }
+  ],
+  "repeat_run_preserves_prior_files": true
+}

@@ -1,0 +1,31 @@
+SYNTHETIC DISCOVERY INPUT - NOT A CUSTOMER TRANSCRIPT
+
+Ops analyst: "The queue says failed, but sometimes the provider already shows
+success. I open three tools and copy IDs into a ticket. I need evidence I can
+check quickly. I do not want the assistant to move money."
+
+Support lead: "We assume 12 minutes per investigation. Nobody has sampled this
+yet. A faster answer that needs twice the review is not a win."
+
+Integration owner: "Our test export has tenant and case IDs. Production access,
+retention and the provider read scope still need owner approval. Webhooks may
+be late or duplicated. Current snapshots can be unavailable."
+
+Product sponsor: "Show me one useful workflow before expanding coverage. Who
+owns exceptions? What would make us stop the pilot?"
+
+Exercise task: identify at least five unknowns with a validation method and
+owner. Examples: actual handling-time distribution (time sample with consent),
+eligibility (analyst-labeled queue sample), evidence access (data owner review),
+error cost (operations lead), and adoption (observed eligible-case usage).
+Treat the quotes and 12-minute estimate as invented hypotheses.
+
+FDE deliverable: map source field -> canonical field -> data owner -> failure
+behavior. Plan shadow mode, analyst review, escalation, and a kill switch owner.
+Proposed pilot measurements: eligible cases, suggestions shown, suggestions
+used, corrected answers, review minutes, abstentions and support burden. Report
+numerators/denominators and selection bias. Do not report actual ROI without data.
+
+SWE deliverable: define request/response/error contracts, tenant boundary,
+provider adapter, durable run state, a stable audit schema and test ownership.
+Treat the same unknowns as unresolved requirements, not permission to guess.

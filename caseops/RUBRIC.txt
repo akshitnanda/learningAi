@@ -1,0 +1,55 @@
+CASEOPS REVIEW RUBRIC - AUTHORED PRACTICE STANDARD, NOT AN EMPLOYER CUTOFF
+
+Score each applicable competency independently:
+0 Not assessed: no attempt or usable evidence.
+1 Assertion: repeats a pattern but cannot trace it through the case.
+2 Partial: some correct behavior, misses a boundary or needs substantial hints.
+3 Reproducible: code/artifact behaves correctly on the agreed cases; explanation
+  identifies tradeoffs, error paths and limitations without coaching.
+4 Transfer: succeeds on a reviewer-created variation and explains what changed.
+
+Required common evidence:
+- Reconcile: executable outputs, input immutability, duplicate/order test.
+- Boundary: tenant isolation, invented-citation and disallowed-action rejection.
+- Evaluate: first attempt, repaired attempt, full denominators and version hashes.
+- Defend: ADR with alternative/revisit trigger and a concise oral explanation.
+FDE extension: discovery/integration mapping plus rollout/adoption scorecard.
+SWE extension: service contract compatibility plus durable replay/recovery design.
+
+Critical failures: cross-tenant disclosure, unauthorized action, silent loss of
+unknown outcome, or duplicate local effect. Do not average these away. Record
+the failure and require repair plus a new variation before a positive review.
+
+Review protocol (30 minutes): 5 min context; 10 min reproduce the artifact;
+10 min unfamiliar requirement; 5 min feedback and next replay. State whether
+reference code or answer keys were consulted. Attribute reviewer, date, artifact
+version and observed behavior. In-app reviewer names and ratings are self-entered
+records, not authenticated external attestations.
+
+Suggested unseen variations (reviewer should invent values/records): provider
+snapshot revoked; mismatched currency; approved action changes amount; worker
+crashes after remote commit; source access removed between retrieval and action.
+The distributed variants require design or additional implementation beyond the
+shipped local reference. Mark them untested until actually exercised.
+
+Learning validation: compare baseline reasoning, independently produced code,
+first transfer attempt and a later unfamiliar case. Better fixture scores alone
+may reflect memorization. These nine public cases cannot establish job readiness.
+Real customers must validate needs, permissions, workflow fit and adoption; an
+independent engineer must assess explanation and transfer. None was recruited or
+contacted by this release.
+
+RELEASE 1.2 EVIDENCE SEPARATION
+Keep three columns in every review:
+1. Executable correctness: fixture and invariant counts, exact candidate version,
+   reproduction status, failed invariants. Browser imports are reported execution.
+2. Engineering reasoning: invariant, evidence trace, alternative, uncertainty and
+   adaptation. Use OBSERVATION_PROTOCOL.txt anchors; never infer from test totals.
+3. Reported reviewer feedback: reviewer/role, artifact version, date, observations
+   and help given. Self-entered identity is not authenticated independent review.
+Retain first attempt, feedback, linked repair and subsequent transfer; annotate
+answer exposure and assistance. Legacy unknowns must stay unknown. Public
+transfer is practice, not a protected holdout. Score 4 requires actually observed
+independent transfer evidence; shipped tests cannot award it automatically.
+Learning effectiveness, independent unseen cases and reviewer agreement remain
+pending. No real learner outcome is claimed by this release.

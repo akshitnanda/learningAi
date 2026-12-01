@@ -1,0 +1,16 @@
+{
+  "name": "fieldwork-local",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Portable local AI engineering learning workbench",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test tests/core.test.cjs tests/lab.test.cjs tests/assessment.test.cjs tests/server.test.cjs",
+    "build:lab": "node scripts/build-lab.cjs",
+    "build:assessment": "python scripts/build-assessment.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

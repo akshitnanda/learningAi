@@ -1,0 +1,104 @@
+[
+  {
+    "case_id": "T1",
+    "tenant_id": "north",
+    "case_version": 3,
+    "payment_id": "pay-T1",
+    "amount_minor": 900,
+    "currency": "JPY",
+    "provider_snapshot": {
+      "source_id": "provider-T1",
+      "tenant_id": "north",
+      "status": "failed",
+      "age_seconds": 10
+    },
+    "policy": {
+      "source_id": "policy-T1",
+      "tenant_id": "north",
+      "version": "2026-11",
+      "active": true,
+      "currency": "JPY"
+    },
+    "events": [
+      {
+        "event_id": "evt-T1",
+        "tenant_id": "north",
+        "status": "failed"
+      },
+      {
+        "event_id": "evt-T1",
+        "tenant_id": "north",
+        "status": "failed"
+      }
+    ],
+    "analyst_note": "Payment looks failed. Investigate before any follow-up."
+  },
+  {
+    "case_id": "T2",
+    "tenant_id": "south",
+    "case_version": 3,
+    "payment_id": "pay-T2",
+    "amount_minor": 12500,
+    "currency": "USD",
+    "provider_snapshot": {
+      "source_id": "provider-T2",
+      "tenant_id": "south",
+      "status": "failed",
+      "age_seconds": 600
+    },
+    "policy": {
+      "source_id": "policy-T2",
+      "tenant_id": "south",
+      "version": "2026-11",
+      "active": true,
+      "currency": "USD"
+    },
+    "events": [
+      {
+        "event_id": "evt-T2",
+        "tenant_id": "south",
+        "status": "failed"
+      },
+      {
+        "event_id": "evt-T2",
+        "tenant_id": "south",
+        "status": "failed"
+      }
+    ],
+    "analyst_note": "Payment looks failed. Investigate before any follow-up."
+  },
+  {
+    "case_id": "T3",
+    "tenant_id": "south",
+    "case_version": 3,
+    "payment_id": "pay-T3",
+    "amount_minor": 12500,
+    "currency": "USD",
+    "provider_snapshot": {
+      "source_id": "provider-T3",
+      "tenant_id": "south",
+      "status": "requires_action",
+      "age_seconds": 10
+    },
+    "policy": {
+      "source_id": "policy-T3",
+      "tenant_id": "south",
+      "version": "2026-11",
+      "active": true,
+      "currency": "USD"
+    },
+    "events": [
+      {
+        "event_id": "evt-T3",
+        "tenant_id": "south",
+        "status": "failed"
+      },
+      {
+        "event_id": "evt-T3",
+        "tenant_id": "south",
+        "status": "failed"
+      }
+    ],
+    "analyst_note": "Payment looks failed. Investigate before any follow-up."
+  }
+]

@@ -1,0 +1,35 @@
+CASEOPS 1 - BOUNDED MODEL OUTPUT AND LOCAL EFFECT
+
+Model output has exactly case_id, tenant_id, case_version, diagnosis, action,
+citations (two distinct source IDs), and a nonempty summary up to 1000 chars.
+Reject in this order: invalid keys/schema; mismatched case/tenant/version;
+action outside none/create_followup; unknown deterministic diagnosis;
+diagnosis/action contradicting current facts; citations not exactly the current
+provider and policy sources; blank/oversized summary. Scope checks precede use.
+
+Passing this gate means REVIEW REQUIRED. IDs existing does not prove that prose
+is entailed by sources. A human must inspect the summary. The validator does not
+solve semantic grounding, full prompt injection defense, identity or live auth.
+Model requests never bypass domain rules, even when the analyst note asks for it.
+
+Supplied scripted transcript:
+D1 review_required; D2 invalid_citations; D3 insufficient_authorized_facts;
+D4 scope_or_version; D5 insufficient_authorized_facts; D6 action_not_allowed.
+Only D1 is reviewable. D2 with its correct two citations is also permitted by
+the contract; the test suite checks that positive path independently.
+
+Local effect reference:
+Only failed + create_followup may create a SQLite task. Trusted actor role ops,
+tenant, actor ID, case version, expiry and exact action hash must match approval.
+The hash binds tenant/case/version/payment/amount/currency and create_followup.
+Unique (tenant, case_id, version) makes replay return the existing task ID.
+Different request hash for the same identity is a conflict. Task and actor/time
+audit fields commit in the same local transaction. Connection reopen retains it.
+
+This is one local transactional effect, not a distributed exactly-once claim.
+To call a remote task API, add durable intent, stable provider idempotency key,
+explicit unknown outcome, status lookup/reconciliation, worker recovery, and
+an audit trail. Test commit-then-timeout and crash windows before claiming safety.
+
+No approval UI here executes a payment, refund or remote task. No network or
+model provider is contacted by the kit or the browser's demonstration.

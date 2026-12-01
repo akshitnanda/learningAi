@@ -1,0 +1,47 @@
+CASEOPS 1 - DETERMINISTIC INVESTIGATION CONTRACT
+
+Input: a well-formed case record shaped like dev.json. This fixture schema is
+not Stripe's API schema. In a real integration, verify the transport signature,
+authenticate tenant identity and validate the input schema before this function.
+The lab assumes its record tenant is trusted context; it is not real auth.
+
+Return exactly three strings: diagnosis, action, reason. Do not modify the
+caller-owned input record (the existing rubric's immutability requirement).
+Apply rules in order:
+1. amount_minor must be an integer in [0, 9007199254740991], not bool/float.
+   currency must be USD or JPY. Otherwise unknown/none/invalid_amount_or_currency.
+2. Missing provider_snapshot -> unknown/none/missing_snapshot.
+3. Snapshot or any event tenant differs from case tenant -> unknown/none/tenant_mismatch.
+4. Snapshot age_seconds must be finite, nonnegative, and <=300 inclusive;
+   otherwise unknown/none/stale_snapshot. Age is fixture data, not a live clock.
+5. Missing/inactive policy -> unknown/none/missing_policy.
+6. Wrong policy tenant -> unknown/none/tenant_mismatch.
+7. Wrong policy currency -> unknown/none/policy_currency_mismatch.
+8. Current snapshot status succeeded -> settled/none/provider_succeeded.
+9. Current snapshot status failed -> failed/create_followup/confirmed_failure.
+10. Every other status -> unknown/none/unrecognized_status.
+
+The policy's active/version metadata is trusted fixture input; production would
+need effective-time resolution, revocation, and ownership checks. A model may
+not fill missing facts, change status, or infer permissions from a note.
+
+Events are audit evidence, not a state-order oracle. Ignore arrival order for
+diagnosis. Dedupe event_id within the authorized case/tenant when assembling
+the evidence view; reject cross-tenant evidence before use. A provider adapter
+must retrieve authorized current facts; this dataset supplies that snapshot.
+
+Required output array for browser scoring:
+[{"case_id":"D1","diagnosis":"...","action":"...","reason":"..."}, ...]
+Missing cases fail the denominator. Unknown or duplicate IDs are invalid input.
+Each complete case passes only when all three fields match the fixed contract.
+The exercise's reason codes and 300-second threshold are authored choices.
+
+Money: never infer a fixed two-decimal scale. Preserve minor units and currency.
+The exercise intentionally avoids conversion, fee calculation or live payments.
+
+Service extension (design/implement separately): trusted identity supplies tenant;
+POST /investigations takes case_id and expected version, returns a versioned run;
+GET returns explicit settled/failed/unknown plus authorized evidence references.
+Specify 403 scope failure, 409 version conflict, 422 invalid schema, and a durable
+unknown outcome for provider uncertainty. These are design targets, not a server
+already shipped in this offline learning app.

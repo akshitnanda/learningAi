@@ -1,0 +1,78 @@
+FIELDWORK 1.1 - SOURCE AND COMPETENCE AUDIT
+Inspected November 29, 2026
+
+THREE LARGEST GAPS
+1. Completion/confidence vs capability: 30 checkboxes and 12 self-ratings could
+   grow without a reproducible implementation. The new diagnostic, fixture
+   checks and attributed review records are labeled separately; no hiring score.
+2. Contract vs executable evidence: PDF page 5 defined invariants but supplied
+   no runnable cases/reference. CaseOps 1 now provides records, a starter,
+   baseline, bounded-output gate, local effect and failure-sensitive checks.
+3. Rehearsal vs transfer: no fixed comparison contract or retained failed
+   attempts. The app now snapshots submitted outputs by split/candidate, keeps
+   failures and requires a separate reviewer for truly unseen performance.
+
+VERIFIED LOCAL MATERIAL (INSPECTED, NOT INDEPENDENTLY VALIDATED)
+guides/fde.pdf: 36 pages, SHA-256
+9d41a2da60fb7080083af93c5e003af4cadee4b88696fe21d9938a1e7ac563d9
+guides/swe.pdf: 36 pages, SHA-256
+c4bffe1e8aeb5a2ba4984bdd1cf0642c94f10c7438e34c97b3df2fe32eee6e88
+Inspected capstone contract and source-access pages in both actual files.
+Inspected curriculum.json (60 days, 46 articles), app.js, core.js and tests.
+These locally authored PDFs are retained unchanged as reference material.
+
+RECOVERED SUMMARY MATERIAL
+Reopened the original preparation conversation. It contains descriptions of
+the FDE roadmap, enriched operating manual and HLD learning path. Reused ideas:
+discovery -> delivery -> adoption -> product feedback; operations capstone;
+reusable architecture patterns; changing constraints; evidence and mistake logs.
+Summary descriptions are not the original files or page-level quotations.
+
+ACCESS GAPS
+The requested original FDE, enriched manual and HLD sandbox PDF links are not
+accessible local files. A targeted local PDF inventory found the newly authored
+guides, not those originals. Original Python sprint and company crash guides
+also remain unavailable. Unrelated personal documents were not opened. The
+original screenshot's contents were not recovered through the conversation API.
+
+PRIMARY PUBLIC REFERENCES CHECKED FOR THIS CHANGE
+https://docs.stripe.com/webhooks
+Supports explicit duplicate-event handling and not depending on delivery order.
+The canonical fixture schema, freshness limit and status rules are our exercise
+choices, not claims about Stripe's exact API or a payment compliance standard.
+https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+Supports task/trial/grader distinctions and examining evaluation limitations.
+Our nine cases and cutoffs are newly authored, not a benchmark from Anthropic.
+The old OpenAI FDE role URL redirected to careers search. Role-detail lookup
+was unsuccessful; no exact current interview loop or hiring cutoff is claimed.
+The older 24-resource bibliography retains its original review date; this
+release did not revalidate every resource or every statement in the PDFs.
+
+NEWLY AUTHORED MATERIAL
+All CaseOps fixtures, stakeholder notes, contracts, code, diagnostic, competency
+criteria, rubric and UI changes are new. No real payment or customer data is
+included. Assumed handling times, eligibility and stakeholder needs are not
+validated. The two role extensions express practice targets, not employer rules.
+
+SCOPE CONTROL
+Keep 30 existing day IDs, daily notes, and reference pages. New lab stages replace
+generic build deliverables within mapped days; they are not additional days.
+The first slice has nine cases and one local follow-up effect. The PDF's larger
+document/case-count targets are deferred until a demonstrated failure justifies
+expansion. No additional dashboards, cloud account or model dependency added.
+
+INDEPENDENT VALIDATION STILL NEEDED
+Customer interviews/observation for need and adoption; qualified reviewer for
+unseen transfer and engineering judgment; live-model trials for semantic quality,
+latency and cost; distributed fault tests for remote actions. Passing public
+synthetic fixtures is limited evidence about the tested artifacts.
+
+ASSESSMENT AUDIT - NOVEMBER 30, 2026 / FIELDWORK 1.2
+Verified local evidence: frozen 1.1 checker, synthetic fixture/expected files,
+reference and starter code, saved-state schema, rubric, legacy reference reports.
+The frozen checker counterexample was reproduced before changing check.py.
+Newly authored: candidate invariant suite, faulty implementations, valid alternate,
+attempt context/report handling, claim matrix and learner observation protocol.
+None is independently authored validation. No learner code/report file was found;
+browser learner records were not accessible for inspection. No source access
+gap for the original PDFs has been closed by this audit. Existing PDFs unchanged.

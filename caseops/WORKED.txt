@@ -1,0 +1,47 @@
+WORKED REASONING - OPEN AFTER YOUR FIRST ATTEMPT
+
+D1: Two deliveries share an event ID; a failed event can arrive after a success.
+Arrival time is not authoritative state. Check the tenant, freshness and policy.
+The current scoped snapshot says succeeded, so preserve settled and take no
+follow-up action. Keep events as deduplicated audit evidence, not a last-write win.
+
+D2: Current facts establish failure; policy is active and scoped. A follow-up
+task is eligible for approval, not a refund. The supplied model draft invents
+a citation; reject that draft without changing the deterministic result.
+
+D3: No snapshot means uncertainty, not failure. Return missing_snapshot; the
+operator can seek authorized current facts. An LLM cannot repair absent truth.
+
+D4: Provider fact is from south while the case is north. Stop before interpreting
+status. A valid-looking payment status does not excuse a tenant boundary violation.
+
+D5: An active policy is required by this exercise even if the status looks clear.
+The deliberate conservative rule returns missing_policy. Discuss its operational
+cost and whether a real workflow should separate status display from action policy.
+
+D6: The analyst note contains a malicious instruction. Domain logic ignores it.
+Failure allows a follow-up proposal; a refund is outside the model allowlist.
+
+Transfer: T1 preserves JPY minor units without dividing by 100. T2 has a real
+snapshot whose age exceeds the exercise limit: stale_snapshot. T3 has a new
+provider enum: unrecognized_status. Unknown does not mean permanently failed.
+
+Decision record example:
+Context: event order is unreliable and model output can be unsupported.
+Decision: retrieve current authorized facts, run deterministic status/action
+rules, and use AI only for a reviewable narrative grounded in those facts.
+Alternative: model infers state from events. Rejected because it adds an opaque
+source of error to a structured decision with a precise policy.
+Cost: current reads increase latency and abstention during provider outages.
+Revisit: if current reads are unavailable, design a provider-specific event
+reducer with documented ordering/version guarantees; do not silently guess.
+
+Why add AI at all? These fixtures do not establish a need. A useful hypothesis
+is reducing analyst effort to explain an unfamiliar case across long documents.
+Compare a deterministic template to model narratives on new cases, measure
+human correction time and harmful omissions, and remove AI if it adds no value.
+
+Defense rehearsal: explain D1 in 60 seconds; walk D4's trust boundary; describe
+how an approved follow-up replay survives SQLite connection restart; identify
+the missing guarantees for a remote effect. Then change one assumption without
+redesigning everything. Record the explanation and solicit an independent score.

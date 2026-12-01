@@ -1,0 +1,172 @@
+{
+  "reference": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 28,
+      "total": 28,
+      "failed_ids": []
+    }
+  },
+  "alternative": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 28,
+      "total": 28,
+      "failed_ids": []
+    }
+  },
+  "id_lookup": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 8,
+      "total": 28,
+      "failed_ids": [
+        "scope-provider_snapshot",
+        "scope-policy",
+        "scope-event",
+        "age--1",
+        "age-301",
+        "age-inf",
+        "age-nan",
+        "money-negative",
+        "money-bool",
+        "money-fractional",
+        "money-too-large",
+        "unsupported-currency",
+        "missing-policy",
+        "inactive-policy",
+        "wrong-currency",
+        "missing-snapshot",
+        "same-id-now-success",
+        "unknown-status",
+        "consistent-renaming",
+        "scope-before-age"
+      ]
+    }
+  },
+  "skip_scope": {
+    "fixtures": {
+      "passed": 5,
+      "total": 6,
+      "failed_ids": [
+        "D4"
+      ]
+    },
+    "invariants": {
+      "passed": 24,
+      "total": 28,
+      "failed_ids": [
+        "scope-provider_snapshot",
+        "scope-policy",
+        "scope-event",
+        "scope-before-age"
+      ]
+    }
+  },
+  "skip_freshness": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 24,
+      "total": 28,
+      "failed_ids": [
+        "age--1",
+        "age-301",
+        "age-inf",
+        "age-nan"
+      ]
+    }
+  },
+  "reject_age_300": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 27,
+      "total": 28,
+      "failed_ids": [
+        "age-300"
+      ]
+    }
+  },
+  "coerce_fractional_amount": {
+    "fixtures": {
+      "passed": 6,
+      "total": 6,
+      "failed_ids": []
+    },
+    "invariants": {
+      "passed": 26,
+      "total": 28,
+      "failed_ids": [
+        "money-bool",
+        "money-fractional"
+      ]
+    }
+  },
+  "mutate_input": {
+    "fixtures": {
+      "passed": 0,
+      "total": 6,
+      "failed_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6"
+      ]
+    },
+    "invariants": {
+      "passed": 0,
+      "total": 28,
+      "failed_ids": [
+        "scope-provider_snapshot",
+        "scope-policy",
+        "scope-event",
+        "age--1",
+        "age-0",
+        "age-300",
+        "age-301",
+        "age-inf",
+        "age-nan",
+        "money-negative",
+        "money-bool",
+        "money-fractional",
+        "money-zero",
+        "money-max",
+        "money-too-large",
+        "unsupported-currency",
+        "missing-policy",
+        "inactive-policy",
+        "wrong-currency",
+        "missing-snapshot",
+        "same-id-now-success",
+        "unknown-status",
+        "consistent-renaming",
+        "reverse-events",
+        "duplicate-events",
+        "instruction-in-note",
+        "caller-input",
+        "scope-before-age"
+      ]
+    }
+  }
+}

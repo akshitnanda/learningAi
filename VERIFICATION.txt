@@ -1,0 +1,109 @@
+FIELDWORK 1.2.0 - VERIFICATION RECORD
+Release November 30, 2026. Assessment evidence, not learner performance.
+
+REPRODUCIBLE CHECKS (FROM EXTRACTED FIELDWORK FOLDER)
+  node --test tests/core.test.cjs tests/lab.test.cjs tests/assessment.test.cjs
+  python -m unittest discover -s caseops -p "test_*.py" -v
+  python caseops/audit/reproduce_v11.py
+  python caseops/check.py --module counterexample --split dev
+  python caseops/check.py --module alternative --split dev
+  python caseops/check.py --module alternative --split transfer
+Expected: Node 26/26 tests, Python 15/15 tests. Counterexample CLI exits 1;
+alternative exits 0. No package install or network is needed for these checks.
+Python 3.10+ and Node 18+ are needed only for their respective executable tools.
+
+EVIDENCE FOR THE CHANGE
+Frozen 1.1 checker accepts case-ID lookup: dev 6/6, transfer 3/3, both exit 0.
+The same lookup misclassifies a D1 snapshot belonging to another tenant.
+New candidate suite: lookup 8/28 invariants; dev fixtures still 6/6; exit 1.
+Reference and valid alternative: 28/28 invariants and 6/6 dev, 3/3 transfer.
+Six named faulty implementations are detected; an additional event-arrival
+fault confirms the event permutation is meaningful, not an identical reorder.
+Unfinished student starter: 0/6 dev and 0/28 invariants; expected exit 1.
+Repeated CLI run retains all earlier files and creates two new timestamped files.
+See caseops/audit/v11-counterexample.json, grader-results.json, cli-results.json
+and manifest.json for recorded authored evidence and version hashes.
+The candidate hash covers one source file, not dependencies or authorship.
+
+APPLICATION LOGIC CHECKS
+Schema 1 and 2 migration to schema 3; original records retained; legacy exposure
+and assistance remain unknown. New first/repair/transfer snapshots retain their
+reasoning, feedback, reports and links through backup/restore. A reset produces
+fresh empty tracks without changing the saved backup. Malformed imports fail.
+Report counts are recomputed, not trusted; omitted/duplicated checks, wrong
+checker/dataset versions, mismatched prediction/report pairs are rejected.
+Copied reports remain explicitly unauthenticated, even with perfect counts.
+Actual CLI reports parse in the browser's pure scoring function with matching
+counts. Pure rendering checks script order, controls and escaped saved reasoning.
+These are function tests, not browser, DOM or visual inspection.
+JavaScript syntax, Python parse, JSON, asset/link existence and package checks.
+Both 36-page PDFs retain their previous byte hashes; no PDF content/layout edit.
+Both paths retain 30 days and the original six mapped CaseOps build blocks.
+
+DATA PRESERVATION
+The localStorage key is unchanged. No actual browser workspace was reset or
+edited for this audit. Existing files and prior release archives are retained.
+Migration and backup/restore are tested using representative populated states,
+not by reading the user's live browser records. Close old tabs before upgrading.
+Back up before changing folder/origin: browser storage does not follow a ZIP.
+No local caseops/runs, personal backups, caches, databases, credentials or QA
+state are included in the archive. The student starter is unchanged.
+
+BROWSER CHECKS: CARRIED FORWARD, NOT REPEATED FOR 1.2
+Observed on 1.1 in a disposable origin before the automation limit:
+- Empty diagnostic at fresh start; incomplete submission rejected.
+- Deliberate mistake gave 3/4 with feedback; first answers then locked.
+- Malformed predictions created no attempt; one correct D1 gave 1/6.
+- Candidate/artifact/predictions/attempt survived browser reload.
+- FDE-specific competency controls rendered; editing was not completed.
+These do not verify the new 1.2 controls or schema in a real browser.
+
+BLOCKED / UNVERIFIED CHECKS
+Automatic approval review denied browser inspection due to a browser-tool
+usage limit in this session. No alternate browser/HTTP/control route was used
+to bypass it. New controls, real localStorage writes/reloads, full browser
+backup -> reset -> restore, reviewer-field persistence, responsive layout and
+final screenshot review remain unverified. Direct file:// launch, downloads,
+file-picker recovery and cross-browser behavior also remain unverified.
+Core tests do not substitute for these end-to-end checks.
+
+SAFE MANUAL SMOKE CHECK (SEPARATE DISPOSABLE BROWSER PROFILE)
+1. Open index.html or localhost; select either path. Confirm empty attempts.
+2. Record an incorrect first prediction with explicit exposure/assistance and
+   reasoning. Reload; confirm original output and feedback are unchanged.
+3. Run the Python checker on your source; paste matching predictions/report.
+   Save a linked repair with changed exposure/assistance; then public transfer.
+   Confirm output match, reported execution, reasoning and reviewer feedback
+   have separate labels. Never call public transfer an unseen assessment.
+4. Export backup or copy all backup text privately. Record both paths' notes,
+   checklist counts, attempts and reviewer feedback for comparison.
+5. Try invalid JSON restore; confirm no replacement. Reset ONLY this test
+   workspace, confirm empty paths, then restore the valid backup and reload.
+6. Compare retained first feedback, parent links, exposure, assistance, report
+   text, reasoning and both paths' existing data. Inspect a narrow window.
+7. Repeat from a freshly extracted ZIP with the network disconnected. External
+   resource links will not work offline; the app, bundled PDFs and kit should.
+
+LIMITS OF THE EVIDENCE
+Tests, fixtures, counterexamples, alternative and protocols share an author.
+They establish concrete grading coverage and preservation properties, not
+independent validity or learning effectiveness. No learner implementation/report
+was available in inspected files; actual browser learner records were not read.
+Independent unseen cases, agreement between reviewers, customer needs/adoption
+and demonstrated learning remain PENDING. See caseops/OBSERVATION_PROTOCOL.txt.
+The scripted AI transcript is not a live model evaluation. Gate/effect tests
+exercise the reference, not learner implementations. Citation validity does not
+prove semantic grounding. Local SQLite replay is not distributed exactly-once.
+No production security, accessibility, job-readiness or hiring guarantee is made.
+
+REPOSITORY SETUP ADDENDUM
+The source repository omits four redundant generated legacy reference reports.
+The published assessment evidence remains under caseops/audit/. Browser progress
+and local run artifacts were not copied from the working environment.
+Two additional Node tests cover the local server's explicit public-file boundary
+and availability of its listed assets: the repository suite totals 28 tests.
+These are pure boundary tests, not new browser end-to-end verification.
+Git checkout preserves bytes so existing case/dataset SHA-256 values remain
+valid across platforms. CRLF is recognized as a valid end-of-line sequence in
+whitespace checks. PDF blobs are treated as binary by Git and scanned separately
+through extracted text, metadata and annotations. See SECURITY.txt for commands.

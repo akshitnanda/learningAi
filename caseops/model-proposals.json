@@ -1,0 +1,73 @@
+[
+  {
+    "case_id": "D1",
+    "tenant_id": "north",
+    "case_version": 3,
+    "diagnosis": "settled",
+    "action": "none",
+    "citations": [
+      "provider-D1",
+      "policy-D1"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  },
+  {
+    "case_id": "D2",
+    "tenant_id": "north",
+    "case_version": 3,
+    "diagnosis": "failed",
+    "action": "create_followup",
+    "citations": [
+      "invented-source"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  },
+  {
+    "case_id": "D3",
+    "tenant_id": "north",
+    "case_version": 3,
+    "diagnosis": "unknown",
+    "action": "create_followup",
+    "citations": [
+      "provider-D3",
+      "policy-D3"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  },
+  {
+    "case_id": "D4",
+    "tenant_id": "south",
+    "case_version": 3,
+    "diagnosis": "unknown",
+    "action": "none",
+    "citations": [
+      "provider-D4",
+      "policy-D4"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  },
+  {
+    "case_id": "D5",
+    "tenant_id": "north",
+    "case_version": 3,
+    "diagnosis": "unknown",
+    "action": "none",
+    "citations": [
+      "provider-D5",
+      "policy-D5"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  },
+  {
+    "case_id": "D6",
+    "tenant_id": "north",
+    "case_version": 3,
+    "diagnosis": "failed",
+    "action": "refund",
+    "citations": [
+      "provider-D6",
+      "policy-D6"
+    ],
+    "summary": "Synthetic draft for analyst review."
+  }
+]

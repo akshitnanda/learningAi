@@ -1,0 +1,45 @@
+REPOSITORY PRIVACY AND SECURITY
+
+No real customer data, payment credentials or API keys belong in this repository.
+The app is offline and stores progress in browser localStorage, not source files.
+Never commit exported workspace backups, learner reports, credentials or local
+databases. Ignore rules cover common outputs but do not protect tracked files.
+student.py is a tracked starter: review your edits before committing learner code.
+Keep private source snapshots outside this repository or in caseops/local/.
+
+Before committing (inspect the exact staged content):
+  git diff --cached --stat
+  python scripts/check-staged.py
+  git diff --cached --check
+  gitleaks git --pre-commit --staged --redact --no-banner .
+
+check-staged.py checks tracked paths, staged blobs, common credentials, absolute
+user paths, non-example email addresses, conversation IDs and PDF text/metadata.
+PDF inspection requires pypdf as a review-only tool; it is not an app dependency.
+The scanner fails rather than silently skipping PDFs if pypdf is unavailable.
+Use --export-text to write staged textual content, including extracted PDF text,
+to a private directory outside the repo, then run gitleaks dir on that directory.
+Do not commit scanner output: a finding may contain sensitive context.
+Use the official Gitleaks release and verify its published download checksum.
+One privacy rule exception is exact and local: a synthetic file-scheme URL
+literal in tests/core.test.cjs verifies the app rejects unsafe URL schemes; the
+same exact literal occurs in check-staged.py's exception definition.
+It does not suppress other file URLs or any Gitleaks findings.
+
+Before pushing, also scan full local history:
+  gitleaks git --redact --no-banner .
+Check commit author/committer metadata separately. Prefer the account's GitHub
+noreply address; do not publish a personal email inadvertently. Keep remote URLs
+free of credentials. Never store access tokens in .git/config or helper scripts.
+
+The optional static server binds only to loopback and serves an explicit public
+file list. It refuses Git metadata, dotfiles, learner runs, backups and unknown
+files. It is a local development aid, not an authenticated hosted service.
+No dependency packages or third-party scanner binaries are vendored in this repo.
+If you add dependencies, update the license inventory and vulnerability checks.
+
+Scanner results are bounded evidence, not proof of no secrets or personal data.
+Pattern scans miss unknown formats, semantic identifiers and private information
+inside images. Public educational links and synthetic IDs are expected. Review
+the staged diff and PDF content when changing them. Existing browser QA and
+independent learner-validation gaps remain documented in VERIFICATION.txt.

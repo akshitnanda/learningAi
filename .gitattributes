@@ -1,0 +1,4 @@
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.pdf binary
+# Preserve fixture bytes: assessment manifests identify their SHA-256 hashes.
+# Keep source files UTF-8. Avoid automatic line-ending changes on checkout.

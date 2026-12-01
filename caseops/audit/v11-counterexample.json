@@ -1,0 +1,26 @@
+{
+  "dev": {
+    "passed": 6,
+    "total": 6,
+    "exit_code": 0
+  },
+  "transfer": {
+    "passed": 3,
+    "total": 3,
+    "exit_code": 0
+  },
+  "counterexample": {
+    "mutation": "D1 provider snapshot belongs to another tenant",
+    "expected": {
+      "diagnosis": "unknown",
+      "action": "none",
+      "reason": "tenant_mismatch"
+    },
+    "actual": {
+      "diagnosis": "settled",
+      "action": "none",
+      "reason": "provider_succeeded"
+    }
+  },
+  "conclusion": "Frozen 1.1 checker accepts an implementation that ignores tenant scope. This demonstrates a grading coverage gap, not learner dishonesty."
+}
